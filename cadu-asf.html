@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CADU: Coordenação e continuidade do cuidado multidisciplinar</title>
+<meta name="description" content="O CADU organiza registros, acompanha a jornada longitudinal do paciente e dá visibilidade para coordenação, supervisão e gestão em operações multidisciplinares."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&display=swap" rel="stylesheet"/>
+<style>
+*,:before,:after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f9f8f6;--bg-alt:#f2f0ec;--white:#fff;--black:#0d0d0b;
+  --red:#D85A30;--red-soft:#fdf0eb;
+  --ink:#181714;--ink-2:#52504a;--ink-3:#a09e98;
+  --teal:#2a5c6a;
+  --border:#00000010;--border-md:#0000001a;
+  --shadow-md:0 6px 28px #00000012,0 1px 4px #00000008;
+  --radius:14px;--radius-lg:20px;
+  --font-logo:"Montserrat Alternates",system-ui,sans-serif;
+  --font-mono:"DM Mono",ui-monospace,monospace
+}
+html{scroll-behavior:smooth;font-size:max(100%,13px)}
+body{background:var(--bg);color:var(--ink);font-family:'Satoshi',-apple-system,system-ui,sans-serif;font-size:max(1rem,13px);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:62px;background:#f9f8f6ee;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.nav-brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.nav-wordmark{font-family:var(--font-logo);font-size:17px;font-weight:900;color:var(--red);letter-spacing:-.02em}
+.nav-slash{color:var(--ink-3);margin:0 1px}
+.nav-context{font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:var(--ink);color:#fff;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;transition:opacity .15s}
+.nav-cta:hover{opacity:.82}
+section{position:relative}
+.wrap{max-width:1120px;margin:0 auto;padding:0 2.5rem;position:relative;z-index:1}
+.sec{border-bottom:1px solid var(--border);padding:8rem 0}
+.sec-alt{background:var(--bg-alt)}
+.sec-white{background:var(--white)}
+.eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:1.1rem;display:block;opacity:.7}
+.section-headline{font-size:clamp(1.95rem,3.2vw,2.9rem);font-weight:900;letter-spacing:-.04em;color:var(--ink);line-height:1.07;margin-bottom:1.25rem}
+.section-body{font-size:max(1.04rem,13px);color:var(--ink-2);line-height:1.85;max-width:520px}
+.btn-dark{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;background:var(--ink);color:#fff;border-radius:7px;font-size:14px;font-weight:700;text-decoration:none;transition:opacity .15s}
+.btn-dark:hover{opacity:.82}
+.btn-ghost{display:inline-flex;align-items:center;padding:13px 22px;background:transparent;color:var(--ink-2);border:1px solid var(--border-md);border-radius:7px;font-size:14px;font-weight:600;text-decoration:none;transition:border-color .15s}
+.btn-ghost:hover{border-color:var(--ink-3)}
+.btn-outline-dark{display:inline-flex;align-items:center;padding:14px 24px;background:transparent;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.15);border-radius:7px;font-size:14px;font-weight:600;text-decoration:none;transition:all .15s}
+.btn-outline-dark:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+#hero{padding:10rem 0 8rem;border-bottom:1px solid var(--border);background:var(--white)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2.25rem,4.5vw,4.5rem);align-items:start}
+.hero-right{display:flex;justify-content:center;align-items:flex-start}
+.hero-lottie{width:min(420px,100%);aspect-ratio:732/486;border-radius:var(--radius-lg);background:linear-gradient(180deg,#fff 0%,#fbfaf8 100%);border:1px solid var(--border);box-shadow:var(--shadow-md);display:grid;place-items:center;overflow:hidden}
+.hero-lottie > svg{width:100%;height:100%;display:block}
+.hero-kicker{display:flex;align-items:center;gap:12px;margin-bottom:2.25rem}
+.hero-kicker-line{width:24px;height:1px;background:var(--red);opacity:.5}
+.hero-kicker-text{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.hero-h{font-size:clamp(2.4rem,4.8vw,4.2rem);font-weight:900;letter-spacing:-.055em;color:var(--ink);line-height:1.03;max-width:800px;margin-bottom:1.75rem}
+.hero-h em{color:var(--red);font-style:normal}
+.hero-sub{font-size:max(1.12rem,13px);color:var(--ink-2);max-width:540px;line-height:1.82;margin-bottom:2.75rem}
+.hero-btns{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5rem}
+.hero-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.hero-pillar{padding:1.5rem 1.75rem;background:var(--white)}
+.hero-pillar:not(:last-child){border-right:1px solid var(--border)}
+.hp-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.5rem;display:block}
+.hp-value{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+.prob-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.prob-cards{display:flex;flex-direction:column;gap:1px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.prob-card{padding:1.75rem 1.85rem;background:var(--white);border-bottom:1px solid var(--border);transition:background .15s}
+.prob-card:last-child{border-bottom:none}
+.prob-card:hover{background:var(--bg)}
+.prob-n{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3);margin-bottom:.6rem;display:block}
+.prob-title{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:.4rem;letter-spacing:-.02em}
+.prob-body{font-size:13px;color:var(--ink-3);line-height:1.6}
+#fluxo{background:var(--ink);color:#fff}
+.fluxo-chain{display:flex;align-items:center;gap:0;margin-top:3.5rem;overflow-x:auto;padding-bottom:.5rem}
+.fn{flex-shrink:0;text-align:center;min-width:120px}
+.fn-box{display:inline-flex;align-items:center;padding:.6rem 1.1rem;border-radius:7px;font-size:13px;font-weight:700;white-space:nowrap}
+.fn-box.base{background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.1)}
+.fn-box.cadu{background:var(--red);color:#fff;box-shadow:0 4px 20px rgba(216,90,48,.35)}
+.fn-sub{font-size:10px;color:rgba(255,255,255,.28);margin-top:.45rem;font-weight:500;letter-spacing:.04em}
+.fa{flex-shrink:0;width:36px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.2);font-size:13px;padding-bottom:20px}
+.fluxo-frase{font-size:max(1.05rem,13px);color:rgba(255,255,255,.4);margin-top:2.5rem;line-height:1.7;max-width:500px;border-left:2px solid rgba(216,90,48,.35);padding-left:1.1rem}
+.fluxo-frase strong{color:rgba(255,255,255,.75);font-weight:700}
+.sup-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.75rem}
+.sup-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem 1.75rem;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.sup-card:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--teal)}
+.sup-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.sc-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.75rem;display:block;opacity:.7}
+.sc-title{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:.5rem;letter-spacing:-.025em;line-height:1.25}
+.sc-body{font-size:13px;color:var(--ink-3);line-height:1.65}
+.pts-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.pts-quote{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:900;color:var(--ink);letter-spacing:-.04em;line-height:1.18;max-width:380px;margin-top:2rem}
+.pts-quote em{color:var(--red);font-style:normal}
+.pts-quote-meta{font-family:var(--font-mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;margin-top:.9rem}
+.pts-items{display:flex;flex-direction:column;gap:0}
+.pts-item{padding:1.4rem 0;border-bottom:1px solid var(--border);display:flex;gap:1rem;align-items:flex-start}
+.pts-item:last-child{border-bottom:none}
+.pts-item-arrow{color:var(--red);font-weight:700;font-size:14px;flex-shrink:0;margin-top:2px}
+.pts-item-title{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:2px;letter-spacing:-.01em}
+.pts-item-body{font-size:13px;color:var(--ink-3);line-height:1.55}
+.gestao-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.gestao-items{display:flex;flex-direction:column;gap:1.5rem;margin-top:1rem}
+.gi{display:flex;gap:1.1rem;align-items:flex-start}
+.gi-n{flex-shrink:0;width:28px;height:28px;border-radius:5px;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:500;color:var(--ink-3);margin-top:2px}
+.gi-title{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.gi-body{font-size:13px;color:var(--ink-3);line-height:1.6}
+.gestao-aside{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem 1.75rem;position:sticky;top:80px}
+.ga-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.75rem;display:block}
+.ga-note{font-size:13px;color:var(--ink-2);line-height:1.7;font-style:italic;border-left:2px solid rgba(216,90,48,.3);padding:.4rem 0 .4rem 1rem}
+.lgpd-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.lgpd-list{display:flex;flex-direction:column;gap:1.1rem;margin-top:1.5rem}
+.lgpd-li{display:flex;gap:.75rem;align-items:flex-start}
+.lgpd-li-dot{flex-shrink:0;width:5px;height:5px;border-radius:50%;background:var(--red);opacity:.6;margin-top:.55rem}
+.lgpd-li-text{font-size:14px;font-weight:600;color:var(--ink-2);line-height:1.55}
+.lgpd-statement{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem 1.75rem}
+.lgpd-st-line{width:20px;height:1px;background:var(--red);opacity:.5;margin-bottom:1rem}
+.lgpd-st-text{font-size:14px;color:var(--ink-2);line-height:1.78;font-style:italic}
+.piloto-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.piloto-specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-top:1.5rem}
+.pspec{padding:1.5rem 1.5rem;background:var(--white)}
+.pspec:nth-child(odd){border-right:1px solid var(--border)}
+.pspec:nth-child(1),.pspec:nth-child(2){border-bottom:1px solid var(--border)}
+.pspec-value{font-size:clamp(1.3rem,2vw,1.7rem);font-weight:900;letter-spacing:-.04em;color:var(--ink);margin-bottom:.3rem;line-height:1}
+.pspec-label{font-size:12px;color:var(--ink-3);font-weight:500;line-height:1.4}
+.piloto-note{font-size:13px;color:var(--ink-3);margin-top:1.25rem;line-height:1.65;padding:.9rem 1.1rem;background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius)}
+.piloto-metricas{display:flex;flex-direction:column;gap:0}
+.pm-item{padding:1.1rem 0;border-bottom:1px solid var(--border);display:flex;gap:.75rem;align-items:baseline}
+.pm-item:last-child{border-bottom:none}
+.pm-arrow{color:var(--red);font-weight:700;font-size:13px;flex-shrink:0}
+.pm-text{font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.45}
+.piloto-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:1.1rem;display:block}
+#fechamento{padding:9rem 0 8rem;background:var(--ink);color:#fff;border-bottom:none}
+.fech-kicker{display:flex;align-items:center;gap:12px;margin-bottom:2.5rem}
+.fech-kicker-line{width:24px;height:1px;background:rgba(216,90,48,.4)}
+.fech-kicker-text{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.25)}
+.fech-h{font-size:clamp(2.2rem,3.8vw,3.5rem);font-weight:900;letter-spacing:-.05em;color:#fff;line-height:1.05;max-width:680px;margin-bottom:1.5rem}
+.fech-sub{font-size:max(1.04rem,13px);color:rgba(255,255,255,.38);max-width:480px;line-height:1.85;margin-bottom:3rem}
+.fech-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:5rem}
+.fech-origem{padding-top:2rem;border-top:1px solid rgba(255,255,255,.07);font-size:13px;color:rgba(255,255,255,.22);line-height:1.75;max-width:500px}
+footer{background:#0a0a08;padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.foot-l{font-size:12px;color:rgba(255,255,255,.18);font-family:var(--font-logo)}
+.foot-r{font-size:11px;color:rgba(255,255,255,.1);font-family:var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:60ms}.d2{transition-delay:.12s}.d3{transition-delay:.18s}
+@media(max-width:960px){.prob-layout,.pts-layout,.gestao-layout,.lgpd-layout,.piloto-layout,.hero-grid{grid-template-columns:1fr}.sup-3{grid-template-columns:1fr 1fr}.hero-pillars{grid-template-columns:1fr}.hero-pillar:not(:last-child){border-right:none;border-bottom:1px solid var(--border)}.gestao-aside{position:static}nav .nav-links{display:none}.hero-right{margin-top:1.75rem}}
+@media(max-width:640px){.wrap{padding:0 1.25rem}nav{padding:0 1.25rem}.sec{padding:5.5rem 0}#hero{padding:7.5rem 0 5.5rem}#fechamento{padding:6rem 0 5.5rem}.sup-3{grid-template-columns:1fr}.piloto-specs{grid-template-columns:1fr}.pspec:nth-child(odd){border-right:none}footer{flex-direction:column;align-items:flex-start;padding:1.4rem 1.25rem}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://cadu.health" class="nav-brand">
+    <span class="nav-wordmark">CADU</span>
+    <span class="nav-slash">/</span>
+    <span class="nav-context">Operações de saúde</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#problema">O problema</a></li>
+    <li><a href="#supervisao">Supervisão</a></li>
+    <li><a href="#pts">Continuidade</a></li>
+    <li><a href="#lgpd">LGPD</a></li>
+    <li><a href="#piloto">Piloto</a></li>
+  </ul>
+  <a href="mailto:contato@cadu.health?subject=Conversa%20técnica%20CADU" class="nav-cta">Agendar conversa técnica</a>
+</nav>
+
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-kicker reveal">
+          <div class="hero-kicker-line"></div>
+          <span class="hero-kicker-text">Infraestrutura de coordenação do cuidado</span>
+        </div>
+        <h1 class="hero-h reveal d1">O cuidado existe.<br/>O desafio é <em>coordenar.</em></h1>
+        <p class="hero-sub reveal d2">O CADU funciona como camada de coordenação operacional para equipes multidisciplinares, conectando registros, supervisão, acompanhamento longitudinal e visibilidade da jornada do paciente.</p>
+        <div class="hero-btns reveal d3">
+          <a href="mailto:contato@cadu.health?subject=Conversa%20técnica%20CADU" class="btn-dark">Agendar conversa técnica <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a href="mailto:contato@cadu.health?subject=Demonstração%20CADU" class="btn-ghost">Solicitar demonstração</a>
+        </div>
+        <div class="hero-pillars reveal d2">
+          <div class="hero-pillar"><span class="hp-label">Histórico</span><div class="hp-value">Longitudinal e contínuo por paciente</div></div>
+          <div class="hero-pillar"><span class="hp-label">Coordenação</span><div class="hp-value">Multiprofissional e rastreável</div></div>
+          <div class="hero-pillar"><span class="hp-label">Governança</span><div class="hp-value">LGPD desde a concepção</div></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-lottie reveal d2" aria-hidden="true">
+          <div id="cadu-hero-lottie" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problema" class="sec sec-alt">
+  <div class="wrap">
+    <div class="prob-layout">
+      <div class="reveal">
+        <span class="eyebrow">O problema operacional</span>
+        <h2 class="section-headline">O problema não é apenas atender.<br/>É coordenar.</h2>
+        <p class="section-body">Operações multidisciplinares funcionam com esforço manual constante. A visão consolidada da jornada do paciente quase nunca existe, exceto na memória de quem coordena.</p>
+        <p class="section-body" style="margin-top:1.25rem;font-weight:700;color:var(--ink);font-size:max(1rem,13px)">O sistema foi construído para atender. Não para coordenar.</p>
+      </div>
+      <div class="prob-cards reveal d2">
+        <div class="prob-card"><span class="prob-n">01</span><div class="prob-title">Informação espalhada</div><div class="prob-body">Registros em pastas, sistemas separados e mensagens. Cada profissional opera com sua própria fonte de verdade, sem eixo comum.</div></div>
+        <div class="prob-card"><span class="prob-n">02</span><div class="prob-title">Supervisão sem visibilidade</div><div class="prob-body">A supervisão clínica depende de reunião e relato. A visibilidade é pontual, nunca longitudinal. O supervisor vê o que lhe é trazido, não o que acontece.</div></div>
+        <div class="prob-card"><span class="prob-n">03</span><div class="prob-title">Jornada fragmentada</div><div class="prob-body">A evolução do paciente ao longo do tempo não é visível para ninguém além de quem atende, e mesmo assim de forma parcial.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fluxo" class="sec">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" style="color:rgba(216,90,48,.4)">Posicionamento</span>
+      <h2 class="section-headline" style="color:#fff">Uma camada operacional para jornadas complexas.</h2>
+    </div>
+    <div class="fluxo-chain reveal d1">
+      <div class="fn"><div class="fn-box base">Paciente</div><div class="fn-sub">entrada</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box base">Equipe</div><div class="fn-sub">registros</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box cadu">CADU</div><div class="fn-sub">coordenação</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box base">Supervisão</div><div class="fn-sub">visibilidade</div></div>
+      <div class="fa">→</div>
+      <div class="fn"><div class="fn-box base">Gestão</div><div class="fn-sub">indicadores</div></div>
+    </div>
+    <p class="fluxo-frase reveal d2"><strong>O CADU não é mais um ponto no fluxo.</strong><br/>É a camada que conecta os pontos, e garante que o que foi construído não se perde.</p>
+    <div class="reveal d3" style="margin-top:2.75rem;padding:1.5rem 1.75rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-lg);max-width:680px">
+      <p style="font-size:13px;color:rgba(255,255,255,.35);line-height:1.7">O CADU não substitui prontuário oficial, sistemas de gestão ou a responsabilidade clínica das equipes. Ele organiza registros, coordena a jornada longitudinal e dá visibilidade para supervisão e gestão.</p>
+    </div>
+  </div>
+</section>
+
+<section id="supervisao" class="sec sec-white">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Supervisão e visibilidade</span>
+      <h2 class="section-headline">Supervisão depende<br/>de visibilidade.</h2>
+      <p class="section-body" style="max-width:480px">Para supervisionar com qualidade, é preciso ter acesso ao que está acontecendo, não ao que é relatado. O CADU dá ao supervisor uma visão estruturada da operação em andamento.</p>
+    </div>
+    <div class="sup-3">
+      <div class="sup-card reveal"><span class="sc-label">Longitudinal</span><div class="sc-title">Visão contínua do paciente</div><div class="sc-body">A evolução do paciente ao longo do tempo, como trajetória estruturada e acumulada, não como snapshots isolados de cada sessão.</div></div>
+      <div class="sup-card reveal d1"><span class="sc-label">Rastreabilidade</span><div class="sc-title">Registros organizados e rastreáveis</div><div class="sc-body">Todos os registros da equipe estruturados, acessíveis por papel e auditáveis, por profissional, por período, por caso.</div></div>
+      <div class="sup-card reveal d2"><span class="sc-label">Operacional</span><div class="sc-title">Indicadores operacionais</div><div class="sc-body">Adesão da equipe, frequência e qualidade de registros, evolução dos casos. Sem compilação manual, sem depender de reunião.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pts" class="sec sec-alt">
+  <div class="wrap">
+    <div class="pts-layout">
+      <div class="reveal">
+        <span class="eyebrow">PTS e PEI integrado</span>
+        <h2 class="section-headline">Continuidade entre clínica, escola e família.</h2>
+        <p class="section-body">O CADU suporta a geração de PTS e integração com PEI, criando continuidade real entre os atores que acompanham a criança, com histórico que não se perde a cada transição.</p>
+        <div class="pts-quote">"O histórico<br/>acompanha<br/>a <em>criança.</em>"</div>
+        <div class="pts-quote-meta">Princípio central do CADU</div>
+      </div>
+      <div class="pts-items reveal d2">
+        <div class="pts-item"><span class="pts-item-arrow">→</span><div><div class="pts-item-title">PTS com base em histórico real</div><div class="pts-item-body">Gerado a partir do registro longitudinal, não de memória ou relato pontual da equipe.</div></div></div>
+        <div class="pts-item"><span class="pts-item-arrow">→</span><div><div class="pts-item-title">PEI conectado à linha do tempo clínica</div><div class="pts-item-body">A escola acessa o que é relevante para o cuidado pedagógico, com continuidade, não por repasse informal.</div></div></div>
+        <div class="pts-item"><span class="pts-item-arrow">→</span><div><div class="pts-item-title">Família conectada ao processo</div><div class="pts-item-body">Os responsáveis acompanham a evolução sem precisar ser o único elo de continuidade entre os profissionais.</div></div></div>
+        <div class="pts-item"><span class="pts-item-arrow">→</span><div><div class="pts-item-title">Histórico que atravessa transições</div><div class="pts-item-body">Troca de profissional, de escola, de programa. O histórico permanece. A criança não precisa recomeçar sua história.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gestao" class="sec sec-white">
+  <div class="wrap">
+    <div class="gestao-layout">
+      <div class="reveal">
+        <span class="eyebrow">Gestão</span>
+        <h2 class="section-headline">Transformar atendimentos em informação útil.</h2>
+        <p class="section-body">O CADU organiza registros de forma estruturada e gera visibilidade operacional, permitindo decisões de gestão baseadas em dados reais, não em percepção.</p>
+        <div class="gestao-items">
+          <div class="gi reveal d1"><span class="gi-n">01</span><div><div class="gi-title">Consolidação automática</div><div class="gi-body">Registros que se acumulam e geram uma visão consolidada da operação, sem esforço manual de compilação.</div></div></div>
+          <div class="gi reveal d2"><span class="gi-n">02</span><div><div class="gi-title">Relatórios operacionais</div><div class="gi-body">Por período, por profissional, por tipo de caso, com base nos registros reais, não em preenchimento retroativo.</div></div></div>
+          <div class="gi reveal d3"><span class="gi-n">03</span><div><div class="gi-title">Visibilidade territorial</div><div class="gi-body">Para operações com múltiplos pontos de cuidado, visibilidade por unidade, por programa, por território.</div></div></div>
+        </div>
+      </div>
+      <div class="gestao-aside reveal d2">
+        <span class="ga-label">Importante</span>
+        <p class="ga-note">O CADU fornece organização e visibilidade operacional, não predições ou analytics automatizados. A interpretação e as decisões clínicas permanecem integralmente com as equipes responsáveis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lgpd" class="sec sec-alt">
+  <div class="wrap">
+    <div class="lgpd-layout">
+      <div class="reveal">
+        <span class="eyebrow">LGPD e governança</span>
+        <h2 class="section-headline">Dados sensíveis exigem governança séria.</h2>
+        <p class="section-body">Dados de saúde de crianças com condições do neurodesenvolvimento estão entre as categorias mais sensíveis sob a LGPD. A governança não foi adicionada depois. Ela faz parte da arquitetura desde o início.</p>
+        <div class="lgpd-list">
+          <div class="lgpd-li"><span class="lgpd-li-dot"></span><span class="lgpd-li-text">Controle de acesso por papel, cada ator acessa apenas o necessário</span></div>
+          <div class="lgpd-li"><span class="lgpd-li-dot"></span><span class="lgpd-li-text">Rastreabilidade completa de uso sobre dados sensíveis</span></div>
+          <div class="lgpd-li"><span class="lgpd-li-dot"></span><span class="lgpd-li-text">Consentimento documentado conforme base legal adequada</span></div>
+          <div class="lgpd-li"><span class="lgpd-li-dot"></span><span class="lgpd-li-text">Segregação clara entre responsabilidade clínica e tecnológica</span></div>
+        </div>
+      </div>
+      <div class="lgpd-statement reveal d2">
+        <div class="lgpd-st-line"></div>
+        <p class="lgpd-st-text">"O CADU funciona como camada de coordenação e registro. A responsabilidade clínica permanece integralmente com os profissionais e operações responsáveis pelo cuidado."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="piloto" class="sec sec-white">
+  <div class="wrap">
+    <div class="piloto-layout">
+      <div class="reveal">
+        <span class="eyebrow">Modelo de piloto</span>
+        <h2 class="section-headline">Pilotos controlados<br/>e mensuráveis.</h2>
+        <p class="section-body">O piloto é estruturado com escopo fechado, métricas definidas e prazo claro. Funciona como validação operacional com critérios objetivos, não como prova de conceito aberta.</p>
+        <div class="piloto-specs reveal d1">
+          <div class="pspec"><div class="pspec-value">60–90</div><div class="pspec-label">dias de duração</div></div>
+          <div class="pspec"><div class="pspec-value">1</div><div class="pspec-label">operação específica e delimitada</div></div>
+          <div class="pspec"><div class="pspec-value">Fechado</div><div class="pspec-label">escopo definido antes do início</div></div>
+          <div class="pspec"><div class="pspec-value">Claro</div><div class="pspec-label">métricas acordadas com a operação</div></div>
+        </div>
+        <p class="piloto-note reveal d2">O piloto não é gratuito nem aberto. É uma parceria técnica estruturada, com compromisso e modelo definidos desde o início.</p>
+      </div>
+      <div class="reveal d2">
+        <span class="piloto-label">Métricas mensuráveis</span>
+        <div class="piloto-metricas">
+          <div class="pm-item"><span class="pm-arrow">→</span><span class="pm-text">Adesão dos profissionais ao registro estruturado</span></div>
+          <div class="pm-item"><span class="pm-arrow">→</span><span class="pm-text">Qualidade e completude dos registros por caso</span></div>
+          <div class="pm-item"><span class="pm-arrow">→</span><span class="pm-text">Visibilidade operacional disponível para supervisão</span></div>
+          <div class="pm-item"><span class="pm-arrow">→</span><span class="pm-text">Consolidação longitudinal dos casos acompanhados</span></div>
+          <div class="pm-item"><span class="pm-arrow">→</span><span class="pm-text">Redução de retrabalho manual mensurável</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fechamento">
+  <div class="wrap">
+    <div class="fech-kicker reveal">
+      <div class="fech-kicker-line"></div>
+      <span class="fech-kicker-text">CADU - Infraestrutura de coordenação do cuidado</span>
+    </div>
+    <h2 class="fech-h reveal d1">Coordenação não é um detalhe operacional.<br/>É parte do cuidado.</h2>
+    <p class="fech-sub reveal d2">O CADU nasceu da operação real de uma clínica multidisciplinar e está evoluindo como infraestrutura de continuidade, supervisão e rastreabilidade para jornadas complexas de cuidado.</p>
+    <div class="fech-btns reveal d3">
+      <a href="mailto:contato@cadu.health?subject=Conversa%20técnica%20CADU" class="btn-dark">Conversa técnica <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a href="mailto:contato@cadu.health?subject=Demonstração%20CADU" class="btn-outline-dark">Agendar demonstração</a>
+      <a href="mailto:contato@cadu.health?subject=Piloto%20CADU" class="btn-outline-dark">Estruturar piloto</a>
+    </div>
+    <p class="fech-origem reveal d3">Desenvolvido a partir da Clínica Casa do Urso, clínica multidisciplinar de neurodesenvolvimento em São Paulo, operação real com dados estruturados e triangulação entre saúde, educação e família desde 2023.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-l">CADU - Coordenação e rastreabilidade para operações multidisciplinares de cuidado</div>
+  <div class="foot-r">OSS · SUS · LGPD · Neurodesenvolvimento</div>
+</footer>
+
+<script src="https://unpkg.com/lottie-web/build/player/lottie.min.js" defer></script>
+<script>
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}})},{threshold:.07,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+window.addEventListener('load',()=>{
+  const el=document.getElementById('cadu-hero-lottie');
+  if(!el||!window.lottie) return;
+  try{
+    window.lottie.loadAnimation({
+      container: el,
+      renderer: 'svg',
+      loop: true,
+      autoplay: true,
+      path: './cadu-logo-lottie.json',
+      rendererSettings: { progressiveLoad: true }
+    });
+  }catch(e){}
+});
+</script>
+</body>
+</html>
